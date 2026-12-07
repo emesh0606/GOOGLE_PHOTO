@@ -146,7 +146,7 @@ class GooglePhotosUploader:
             timeout=REQUEST_TIMEOUT,
         )
         if response.status_code == 404:
-            logger.warning("アルバムが削除されています: %s", album_id)
+            logger.warning(f"アルバムが削除されています: {album_id}", )
             return False
         response.raise_for_status()
         return True
@@ -170,11 +170,11 @@ class GooglePhotosUploader:
             timeout=REQUEST_TIMEOUT,
         )
         if response.ok:
-            logger.info("アルバム(ID: %s)に %d 件追加しました", album_id, len(ids))
+            logger.info(f"アルバム(ID: {album_id})に {len(ids)} 件追加しました")
             return True
 
         logger.error(
-            "アルバムへの追加に失敗 (Status %s): %s", response.status_code, response.text
+            f"アルバムへの追加に失敗 (Status {response.status_code}): {response.text}"
         )
         response.raise_for_status()
         return False
@@ -195,7 +195,7 @@ class GooglePhotosUploader:
                     self._verified_albums.add(album_id)
                     return album_id
 
-            logger.info("アルバム '%s' を新規作成します", album_title)
+            logger.info(f"アルバム {album_title} を新規作成します")
             album_id = self.create_album(album_title)
             self.album_store.set(album_title, album_id)
             self._verified_albums.add(album_id)
@@ -228,11 +228,10 @@ class GooglePhotosUploader:
                 return response.text
             except (requests.RequestException, OSError) as e:
                 if attempt == MAX_RETRIES:
-                    logger.error("ファイルの送信に失敗しました（リトライ上限）: %s", e)
+                    logger.error(f"ファイルの送信に失敗しました（リトライ上限）: {e}", )
                     return None
                 logger.warning(
-                    "送信エラー。3秒後にリトライします (%d/%d): %s",
-                    attempt, MAX_RETRIES, e,
+                    f"送信エラー。3秒後にリトライします ({attempt}/{MAX_RETRIES}): {e}",
                 )
                 time.sleep(3)
         return None
@@ -270,8 +269,7 @@ class GooglePhotosUploader:
             if response.status_code in RETRYABLE_STATUS:
                 wait = min(2 ** (attempt - 1), 60)  # 指数バックオフ（最大60秒）
                 logger.warning(
-                    "%s エラー。%d秒後にリトライします (%d/%d): %s",
-                    response.status_code, wait, attempt, MAX_RETRIES, response.text,
+                    f"{response.status_code} エラー。{wait}秒後にリトライします ({attempt}/{MAX_RETRIES}): {response.text}"
                 )
                 body.pop("albumPosition", None)  # 位置指定は2回目以降外す
                 time.sleep(wait)
@@ -306,10 +304,10 @@ class GooglePhotosUploader:
         path = Path(file_path)
 
         if not path.is_file():
-            logger.warning("ファイルが存在しません: %s", path)
+            logger.warning(f"ファイルが存在しません: {path}")
             return None
         if path.stat().st_size == 0:
-            logger.warning("ファイルが空（0バイト）です: %s", path)
+            logger.warning(f"ファイルが空（0バイト）です: {path}")
             return None
 
         description = truncate_description(description)
@@ -318,9 +316,9 @@ class GooglePhotosUploader:
         if upload_token is None:
             return None
 
-        logger.debug("album_id=%s", album_id)
+        logger.debug(f"album_id={album_id}")
         result = self._create_media_item(upload_token, description, album_id)
-        logger.debug("処理結果: %s", result)
+        logger.debug(f"処理結果: {result}")
         return result
 
     def upload_to_album(

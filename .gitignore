@@ -2,8 +2,8 @@ GOOGLE_PHOTO/.venv/
 tests/__pycache__/
 GOOGLE_PHOTO/__pycache__/
 # 認証情報（絶対にコミットしない）
-client_secret.json
-token.json
+GOOGLE_PHOTO/client_secret.json
+GOOGLE_PHOTO/token.json
 
 # アルバムIDの保存先
 album_database.db
@@ -12,3 +12,4 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
+https://github.com/emesh0606/GOOGLE_PHOTO.git@master
