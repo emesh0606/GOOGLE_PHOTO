@@ -1,0 +1,20 @@
+[project]
+name = "GOOGLE_PHOTO"
+version = "0.1.0"
+description = "GoogleフォトからのAPI操作のラッパー"
+requires-python = ">=3.8"
+dependencies = [
+    "google-auth",
+    "google-auth-oauthlib",
+    "requests",
+    "loguru",
+    "KEY_VALUE @ git+https://github.com/emesh0606/KEY_VALUE.git@master",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["*"]

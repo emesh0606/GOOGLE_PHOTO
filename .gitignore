@@ -1,0 +1,14 @@
+GOOGLE_PHOTO/.venv/
+tests/__pycache__/
+GOOGLE_PHOTO/__pycache__/
+# 認証情報（絶対にコミットしない）
+client_secret.json
+token.json
+
+# アルバムIDの保存先
+album_database.db
+
+__pycache__/
+*.pyc
+.pytest_cache/
+

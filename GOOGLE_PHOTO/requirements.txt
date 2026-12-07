@@ -1,0 +1,6 @@
+requests
+google-auth
+google-auth-oauthlib
+loguru
+KEY_VALUE @ git+https://github.com/emesh0606/KEY_VALUE.git@master
+# 自作ライブラリ KVStore（KEY_VALUE）は別途インストールしてください
