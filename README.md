@@ -28,13 +28,6 @@ pip install -r requirements.txt
 
 アルバムIDの保存に使う `KVStore`（`KEY_VALUE`）	というライブラリも別途インストールされてきます。
 
-```bash
-# 例: 公開しているリポジトリのURLに置き換えてください
-pip install git+https://github.com/<あなたのアカウント>/<KVStoreのリポジトリ>.git
-```
-
-自前の保存先を使う場合は、`KVStore` は不要です（後述の「アルバムIDの保存先を変える」を参照）。
-
 ### 2. Google Cloud で認証情報を用意する
 
 1. [Google Cloud Console](https://console.cloud.google.com/) でプロジェクトを作成します。
